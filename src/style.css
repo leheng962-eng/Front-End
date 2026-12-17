@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Design tokens: change the colours here and the whole site follows. */
+@theme {
+  --color-floor: #16181b;    /* page background: rubber gym floor */
+  --color-rack: #1f2227;     /* panels */
+  --color-steel: #33373f;    /* borders */
+  --color-chalk: #f2f0ec;    /* main text */
+  --color-dust: #a1a7b0;     /* secondary text */
+  --color-plate: #ff6b1f;    /* accent */
+  --color-danger: #ff8a80;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { background: var(--color-floor); color: var(--color-chalk); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1; }
+  :focus-visible { outline: 2px solid var(--color-plate); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 5rem; }
+}
+
+/* @utility lets other classes reuse "btn" through @apply. */
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2.5 font-semibold transition-colors disabled:cursor-wait disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-plate text-floor hover:bg-[#ff8545]; }
+  .btn-ghost { @apply btn border border-steel text-chalk hover:border-dust; }
+  .panel { @apply rounded-xl border border-steel bg-rack; }
+  .input { @apply w-full rounded-md border border-steel bg-floor px-3 py-2.5 text-chalk focus:border-plate; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
